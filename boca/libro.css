@@ -1,0 +1,210 @@
+@import url("../assets/fuentes/fuentes.css");
+
+:root {
+  --azul: #0b2c6e;
+  --azul-hondo: #061a45;
+  --azul-claro: #e8eef9;
+  --oro: #f3b81f;
+  --oro-claro: #fff4d1;
+  --tinta: #1a1d26;
+  --gris: #5b6170;
+  --linea: #d7dce6;
+  --papel: #fffdf8;
+}
+
+@page { size: A4; margin: 20mm 19mm 22mm 19mm; }
+@page portada { margin: 0; }
+@page apertura { margin: 0; }
+
+* { box-sizing: border-box; }
+html { background: var(--papel); }
+body {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 11.2pt;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--papel);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media screen {
+  body { max-width: 820px; margin: 0 auto; padding: 24px 16px 80px; }
+  .portada, .apertura { margin: 0 -16px 32px; }
+}
+
+h1, h2, h3, h4 { font-family: "Fraunces", Georgia, serif; font-weight: 600; color: var(--azul); line-height: 1.15; }
+h2 { font-size: 21pt; margin: 1.4em 0 .4em; break-after: avoid; }
+h2::after { content: ""; display: block; width: 46px; height: 4px; background: var(--oro); margin-top: 8px; }
+h3 { font-size: 14.5pt; margin: 1.2em 0 .3em; break-after: avoid; }
+h4 { font-size: 12pt; margin: 1em 0 .2em; break-after: avoid; color: var(--azul-hondo); }
+p { margin: 0 0 .7em; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
+a { color: var(--azul); }
+strong { color: var(--azul-hondo); }
+.mono, .dato-num { font-family: "IBM Plex Mono", monospace; }
+.chico { font-size: 9.5pt; color: var(--gris); }
+.centro { text-align: center; }
+.salto { break-before: page; }
+
+/* ---------- Portada ---------- */
+.portada {
+  page: portada; break-after: page;
+  height: 297mm; width: 210mm; position: relative; overflow: hidden;
+  background: var(--azul-hondo); color: #fff;
+}
+.portada .franja { position: absolute; left: 0; right: 0; top: 118mm; height: 62mm; background: var(--oro); }
+.portada .arriba { position: absolute; top: 26mm; left: 22mm; right: 22mm; }
+.portada .sobre { font-family: "IBM Plex Mono", monospace; letter-spacing: .3em; font-size: 10pt; color: var(--oro); text-transform: uppercase; }
+.portada h1 { color: #fff; font-size: 62pt; margin: 6mm 0 0; letter-spacing: -.01em; line-height: .95; }
+.portada .titulo-franja { position: absolute; top: 128mm; left: 22mm; right: 22mm; color: var(--azul-hondo); font-family: "Fraunces", serif; font-size: 30pt; line-height: 1.05; }
+.portada .titulo-franja em { font-style: italic; }
+.portada .abajo { position: absolute; bottom: 24mm; left: 22mm; right: 22mm; font-size: 12pt; color: #dfe6f5; }
+.portada .estrellas { position: absolute; top: 196mm; left: 22mm; right: 22mm; color: var(--oro); font-size: 9pt; letter-spacing: 2px; line-height: 1.6; word-break: break-all; }
+.portada .anio { font-family: "IBM Plex Mono", monospace; color: var(--oro); font-size: 11pt; }
+
+/* ---------- Apertura de capítulo ---------- */
+.apertura {
+  page: apertura; break-before: page; break-after: page;
+  height: 297mm; width: 210mm; position: relative; overflow: hidden;
+  background: var(--azul); color: #fff;
+}
+.apertura .num { position: absolute; top: 30mm; left: 22mm; font-family: "Fraunces", serif; font-size: 120pt; color: var(--oro); line-height: 1; }
+.apertura .parte { position: absolute; top: 24mm; right: 22mm; font-family: "IBM Plex Mono", monospace; letter-spacing: .25em; font-size: 9pt; color: var(--oro); text-transform: uppercase; }
+.apertura h1 { position: absolute; top: 92mm; left: 22mm; right: 22mm; color: #fff; font-size: 38pt; margin: 0; }
+.apertura .fechas { position: absolute; top: 140mm; left: 22mm; font-family: "IBM Plex Mono", monospace; color: var(--oro); font-size: 14pt; }
+.apertura .bajada { position: absolute; top: 158mm; left: 22mm; right: 40mm; font-size: 13.5pt; line-height: 1.45; color: #e4ebf8; font-style: italic; }
+.apertura .banda { position: absolute; left: 0; right: 0; bottom: 34mm; height: 16mm; background: var(--oro); }
+.apertura .foto-ap { position: absolute; left: 0; right: 0; bottom: 50mm; height: 60mm; background-size: cover; background-position: center; opacity: .5; filter: grayscale(1); }
+
+/* ---------- Índice ---------- */
+.indice { break-after: page; }
+.indice h2 { margin-top: 0; }
+.indice ol { list-style: none; padding: 0; margin: 0; }
+.indice li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px dotted var(--linea); break-inside: avoid; }
+.indice li .n { font-family: "Fraunces", serif; color: var(--oro); font-weight: 700; width: 26px; }
+.indice li a { color: var(--tinta); text-decoration: none; flex: 1; }
+.indice li .f { font-family: "IBM Plex Mono", monospace; font-size: 9pt; color: var(--gris); }
+.indice li .p { font-family: "IBM Plex Mono", monospace; font-size: 9.5pt; color: var(--azul); width: 30px; text-align: right; }
+
+/* ---------- Figuras ---------- */
+figure { margin: 1em 0 1.2em; break-inside: avoid; }
+figure img { width: 100%; display: block; border-radius: 2px; max-height: 120mm; object-fit: cover; }
+figure.retrato { float: right; width: 42%; margin: .2em 0 .8em 1.2em; }
+figure.retrato img { max-height: 85mm; object-fit: cover; object-position: top; }
+figure.izq { float: left; margin: .2em 1.2em .8em 0; }
+figure.media { width: 72%; margin-left: auto; margin-right: auto; }
+figcaption { font-size: 9pt; color: var(--gris); margin-top: 4px; line-height: 1.35; text-align: left; }
+figcaption .credito { display: block; font-size: 7.5pt; color: #8a90a0; }
+.limpiar { clear: both; }
+
+/* ---------- Cajas ---------- */
+.caja { background: var(--azul-claro); border-left: 4px solid var(--azul); padding: 10px 14px; margin: 1em 0; break-inside: avoid; font-size: 10.5pt; }
+.caja.oro { background: var(--oro-claro); border-left-color: var(--oro); }
+.caja h4 { margin-top: 0; }
+.caja p:last-child { margin-bottom: 0; }
+.caja.dato::before { content: "DATO"; font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .2em; color: var(--azul); display: block; margin-bottom: 2px; }
+.caja.palabra::before { content: "PALABRA DE CANCHA"; font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .2em; color: #9a6c00; display: block; margin-bottom: 2px; }
+.caja.ojo::before { content: "OJO CON ESTO"; font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .2em; color: #9a2b00; display: block; margin-bottom: 2px; }
+blockquote { margin: 1em 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--oro); font-family: "Fraunces", serif; font-style: italic; font-size: 13pt; color: var(--azul-hondo); break-inside: avoid; }
+blockquote footer { font-family: "Newsreader", serif; font-style: normal; font-size: 9.5pt; color: var(--gris); margin-top: 4px; }
+
+/* ---------- Partido (ficha) ---------- */
+.partido { border: 1.5px solid var(--azul); border-radius: 6px; margin: 1.1em 0; break-inside: avoid; overflow: hidden; background: #fff; }
+.partido .cab { background: var(--azul); color: #fff; padding: 6px 12px; font-family: "IBM Plex Mono", monospace; font-size: 8.5pt; letter-spacing: .06em; display: flex; justify-content: space-between; gap: 10px; }
+.partido .cab span:last-child { color: var(--oro); text-align: right; }
+.partido .marcador { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 12px 6px; gap: 10px; }
+.partido .eq { font-family: "Fraunces", serif; font-size: 14pt; color: var(--azul-hondo); }
+.partido .eq.der { text-align: right; }
+.partido .res { font-family: "IBM Plex Mono", monospace; font-size: 22pt; font-weight: 600; background: var(--oro); color: var(--azul-hondo); padding: 2px 12px; border-radius: 4px; }
+.partido .goles { padding: 0 12px 6px; font-size: 9.5pt; color: var(--gris); }
+.partido .cuerpo { display: flex; gap: 12px; padding: 4px 12px 10px; border-top: 1px dashed var(--linea); }
+.partido .cuerpo p { font-size: 10.2pt; margin: .4em 0 0; flex: 1; }
+.partido .cuerpo .video { flex: 0 0 auto; }
+
+/* ---------- Video (QR) ---------- */
+.video { display: inline-flex; flex-direction: column; align-items: center; width: 92px; text-align: center; text-decoration: none; color: var(--azul); break-inside: avoid; vertical-align: top; }
+.video svg { width: 84px; height: 84px; display: block; background: #fff; }
+.video .vt { font-family: "IBM Plex Mono", monospace; font-size: 6.8pt; line-height: 1.2; margin-top: 2px; }
+.video .play { font-size: 7pt; letter-spacing: .12em; color: #c2121f; font-family: "IBM Plex Mono", monospace; }
+.videos { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: .8em 0 1.2em; padding: 10px; background: #fff; border: 1px solid var(--linea); border-radius: 6px; break-inside: avoid; }
+.videos::before { content: "▶ PARA MIRAR"; width: 100%; font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .2em; color: #c2121f; }
+.flotavideo { float: right; margin: 0 0 8px 12px; }
+
+/* ---------- Fichas de personaje ---------- */
+.ficha { display: grid; grid-template-columns: 34mm 1fr; gap: 12px; border-top: 3px solid var(--oro); padding: 10px 0 12px; break-inside: avoid; }
+.ficha.sinfoto { grid-template-columns: 1fr; }
+.ficha .ft { width: 34mm; height: 42mm; background: var(--azul-claro) center/cover no-repeat; border-radius: 3px; position: relative; overflow: hidden; }
+.ficha .ft .ini { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: "Fraunces", serif; font-size: 26pt; color: var(--azul); }
+.ficha h3 { margin: 0 0 2px; }
+.ficha .apodo { font-family: "Fraunces", serif; font-style: italic; color: #9a6c00; font-size: 11pt; }
+.ficha .meta { font-family: "IBM Plex Mono", monospace; font-size: 8.3pt; color: var(--gris); margin: 3px 0 6px; }
+.ficha p { font-size: 10.3pt; margin-bottom: .4em; }
+.ficha .pie { display: flex; gap: 12px; align-items: flex-start; }
+.ficha .pie p { flex: 1; }
+
+/* ---------- Tablas ---------- */
+table { width: 100%; border-collapse: collapse; margin: .8em 0 1.2em; font-size: 9.6pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: var(--azul); color: #fff; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 8.2pt; text-align: left; padding: 5px 7px; letter-spacing: .04em; }
+td { padding: 4px 7px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+tr:nth-child(even) td { background: #f6f8fc; }
+td.n, th.n { text-align: right; font-family: "IBM Plex Mono", monospace; }
+caption { caption-side: top; text-align: left; font-family: "Fraunces", serif; color: var(--azul); font-size: 12pt; padding-bottom: 4px; }
+
+/* ---------- Línea de tiempo ---------- */
+.tiempo { position: relative; margin: 1em 0 1.4em; padding-left: 22px; border-left: 3px solid var(--azul); }
+.tiempo .h { position: relative; margin: 0 0 9px; break-inside: avoid; font-size: 10.3pt; }
+.tiempo .h::before { content: ""; position: absolute; left: -30px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--oro); border: 2px solid var(--azul); }
+.tiempo .h b { font-family: "IBM Plex Mono", monospace; color: var(--azul); margin-right: 6px; }
+
+/* ---------- Números grandes ---------- */
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 1em 0 1.4em; break-inside: avoid; }
+.cifra { background: var(--azul); color: #fff; padding: 10px 12px; border-radius: 6px; }
+.cifra b { display: block; font-family: "Fraunces", serif; font-size: 26pt; color: var(--oro); line-height: 1; }
+.cifra span { font-size: 9pt; line-height: 1.25; display: block; margin-top: 4px; }
+
+/* ---------- Formación ---------- */
+.formacion { background: #1f6b35; background-image: repeating-linear-gradient(0deg, #1f6b35 0 22px, #237a3c 22px 44px); border-radius: 6px; padding: 10px; color: #fff; margin: 1em 0; break-inside: avoid; position: relative; }
+.formacion .linea { display: flex; justify-content: space-around; margin: 8px 0; }
+.formacion .j { text-align: center; font-size: 8.8pt; width: 80px; }
+.formacion .j::before { content: ""; display: block; width: 18px; height: 18px; margin: 0 auto 2px; border-radius: 50%; background: var(--azul); border: 3px solid var(--oro); }
+.formacion .tit { font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .15em; color: var(--oro); }
+
+/* ---------- Canciones ---------- */
+.cancion { border: 1px solid var(--linea); border-radius: 6px; padding: 12px 14px 10px; margin: 1em 0 1.3em; background: #fff; break-inside: avoid; }
+.cancion h3 { margin-top: 0; }
+.cancion .origen { font-family: "IBM Plex Mono", monospace; font-size: 8.3pt; color: var(--gris); margin-bottom: 8px; }
+.cancion .cuerpo { display: grid; grid-template-columns: 1fr 92px; gap: 12px; }
+.letra { margin: 0; }
+.letra .v { display: grid; grid-template-columns: 50% 50%; gap: 10px; padding: 3px 0; border-bottom: 1px dotted #e6e9f0; break-inside: avoid; }
+.letra .v .l { font-family: "Fraunces", serif; font-style: italic; color: var(--azul-hondo); font-size: 10.6pt; }
+.letra .v .e { font-size: 9.2pt; color: var(--gris); line-height: 1.35; }
+.letra .v.sin .e { color: transparent; }
+.letra .omit { font-family: "IBM Plex Mono", monospace; font-size: 8pt; color: #9a2b00; }
+.cancion .por { font-size: 10pt; margin-top: 8px; }
+
+/* ---------- Para completar a mano ---------- */
+.amano { border: 1.5px dashed var(--azul); border-radius: 6px; padding: 10px 14px; margin: 1em 0; break-inside: avoid; }
+.amano::before { content: "✎ PARA COMPLETAR A MANO"; font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .2em; color: var(--azul); display: block; margin-bottom: 6px; }
+.renglon { border-bottom: 1px solid #b9c3d8; height: 26px; }
+
+/* ---------- Columnas ---------- */
+.dos { columns: 2; column-gap: 9mm; }
+.dos p { text-align: left; }
+.dos > * { break-inside: avoid; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.svgfig { margin: 1em 0; break-inside: avoid; }
+.svgfig svg { width: 100%; height: auto; display: block; }
+
+.capitulo-inicio { break-before: page; }
+.tit-seccion { font-family: "IBM Plex Mono", monospace; font-size: 8.5pt; letter-spacing: .25em; color: var(--oro); text-transform: uppercase; margin: 0 0 4px; }
+
+/* Glosario */
+dl.glosario dt { font-family: "Fraunces", serif; font-weight: 600; color: var(--azul); margin-top: .5em; break-after: avoid; }
+dl.glosario dd { margin: 0 0 .3em; font-size: 10.3pt; break-inside: avoid; }
+
+@media print {
+  a { text-decoration: none; }
+}
