@@ -148,14 +148,14 @@ El **31 de diciembre** es «Tu año en Lula»: lo mismo, pero del año entero, c
 
 1. **Todo verificado.** Cada noticia sale de una búsqueda web del día, y cada dato se chequea con al menos una fuente. Si no se puede verificar, no va. Nada inventado: ni citas, ni cifras, ni horarios.
 2. **Fuentes al final**, con links reales.
-3. **Sin repetir:** antes de elegir el árbol o el ave, el clásico, la obra, la casa de moda y el lugar, leer `ediciones/registro.md` y no repetir nada de los últimos 60 días. Después, agregar lo de hoy al registro.
+3. **Sin repetir:** antes de elegir el árbol o el ave, el clásico, la obra, la casa de moda y el lugar, leer `ediciones/registro.md` y no repetir nada de los últimos 60 días. **Excepción: el biotec.** Lula no leyó las secciones de «Biotec en el mundo real» anteriores al 1 de diciembre de 2026, así que esas instituciones, empresas y laboratorios se pueden volver a usar (contándolos de nuevo, no copiando el texto). Después, agregar lo de hoy al registro.
 4. Textos literarios: solo dominio público completos, o citas breves con atribución. Las traducciones, propias.
 5. Nada de noticias policiales morbosas ni chimentos.
 6. Hilar las secciones cuando se pueda (la noticia de Marruecos → el inglés → el mapa), sin forzarlo.
 
 ## Cómo se arma (paso a paso)
 
-1. Fecha de hoy en Buenos Aires (`TZ=America/Argentina/Buenos_Aires date +%F`). El número de edición es el de la última + 1. **Si ya existe `ediciones/<hoy>.html`, no la rehagas:** saltá directo al paso 9 (el mail).
+1. Fecha de hoy en Buenos Aires (`TZ=America/Argentina/Buenos_Aires date +%F`). El número de edición es el de la última + 1. **La numeración se reinició el 1 de diciembre de 2026 a pedido de Lula: esa edición es la Nº 1 y la del 2 de diciembre es la Nº 2.** No volver a la numeración vieja. **Si ya existe `ediciones/<hoy>.html`, no la rehagas:** saltá directo al paso 9 (el mail).
 2. Leer `ediciones/registro.md` y la última edición.
 3. Investigar con búsqueda web: noticias del mundo y de Argentina de las últimas 24 h, pronóstico de BA para hoy, agenda cultural de la semana, un estudio científico reciente, efemérides del día.
 4. Copiar la última edición como plantilla a `ediciones/AAAA-MM-DD.html` y reemplazar todo el contenido. Mantener la estructura HTML, las clases y los `id` (los `textarea` y `checkbox` necesitan `id` únicos). Actualizar `<title>`, `description`, `lula:numero`, `lula:fecha`, el link al PDF y el quiz (`data-ok` = índice desde 0 de la opción correcta).
