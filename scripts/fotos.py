@@ -49,6 +49,9 @@ def consultar(params):
             "iiprop": "url|extmetadata|size|mime", "iiurlwidth": str(ANCHO)}
     base.update(params)
     datos = json.loads(pedir(API + "?" + urllib.parse.urlencode(base)))
+    if "query" not in datos:
+        # Commons devolvió error o nada: dejarlo en el log, que si no es invisible.
+        print(f"  API sin query: {json.dumps(datos)[:300]}", file=sys.stderr)
     paginas = list(datos.get("query", {}).get("pages", {}).values())
     paginas.sort(key=lambda p: p.get("index", 0))
     for p in paginas:
@@ -58,6 +61,29 @@ def consultar(params):
         if info.get("width", 0) < 450:
             continue
         return p["title"], info
+    return None
+
+
+def buscar_titulos(termino):
+    """Devuelve títulos de archivos de Commons que matcheen, del mejor al peor.
+
+    Se hace en dos pasos a propósito: `list=search` para los títulos y después
+    `prop=imageinfo` de a un título por vez. Pedir imageinfo con `iiurlwidth`
+    sobre varias páginas a la vez (generator=search) venía devolviendo vacío.
+    """
+    params = {"action": "query", "format": "json", "list": "search",
+              "srnamespace": "6", "srlimit": "8", "srsearch": termino}
+    datos = json.loads(pedir(API + "?" + urllib.parse.urlencode(params)))
+    if "query" not in datos:
+        print(f"  búsqueda sin query: {json.dumps(datos)[:300]}", file=sys.stderr)
+    return [r["title"] for r in datos.get("query", {}).get("search", [])]
+
+
+def buscar_foto(termino):
+    for t in buscar_titulos(termino):
+        res = consultar({"titles": t})
+        if res:
+            return res
     return None
 
 
@@ -98,8 +124,7 @@ def procesar(ruta):
             if archivo:
                 res = consultar({"titles": "File:" + html.unescape(archivo.group(1))})
             if not res and buscar:
-                res = consultar({"generator": "search", "gsrnamespace": "6", "gsrlimit": "8",
-                                 "gsrsearch": html.unescape(buscar.group(1)) + " filetype:bitmap"})
+                res = buscar_foto(html.unescape(buscar.group(1)))
             if not res:
                 print(f"  sin resultado: {ident.group(1)}", file=sys.stderr)
                 return bloque
