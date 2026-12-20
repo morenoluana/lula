@@ -73,10 +73,20 @@ def buscar_titulos(termino):
     """
     params = {"action": "query", "format": "json", "list": "search",
               "srnamespace": "6", "srlimit": "8", "srsearch": termino}
-    datos = json.loads(pedir(API + "?" + urllib.parse.urlencode(params)))
-    if "query" not in datos:
-        print(f"  búsqueda sin query: {json.dumps(datos)[:300]}", file=sys.stderr)
-    return [r["title"] for r in datos.get("query", {}).get("search", [])]
+    url = API + "?" + urllib.parse.urlencode(params)
+    # El buscador de Commons contesta 200 con {"error": "cirrussearch-too-busy-error"}
+    # cuando está saturado. No es un fallo de red, así que pedir() no lo reintenta:
+    # hay que reintentarlo acá, mirando el cuerpo de la respuesta.
+    for intento in range(4):
+        datos = json.loads(pedir(url))
+        if "query" in datos:
+            return [r["title"] for r in datos["query"].get("search", [])]
+        codigo = (datos.get("error") or {}).get("code", "")
+        print(f"  búsqueda sin query ({codigo or 'sin código'}), intento {intento + 1}", file=sys.stderr)
+        if "too-busy" not in codigo and "readonly" not in codigo and "maxlag" not in codigo:
+            break
+        time.sleep(3 * (intento + 1))
+    return []
 
 
 def buscar_foto(termino):
